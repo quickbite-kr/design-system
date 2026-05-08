@@ -1,6 +1,6 @@
-# dolharupang-design-system
+# design-system
 
-돌하루팡(Dolharupang) 디자인 시스템의 공개 Storybook 전시용 레포지토리.
+디자인 시스템의 공개 Storybook 전시용 레포지토리.
 
 ## 운영 원칙
 
