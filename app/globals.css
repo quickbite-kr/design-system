@@ -1,0 +1,425 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@source "../app";
+@source "../entities";
+@source "../features";
+@source "../screens";
+@source "../shared";
+@source "../widgets";
+
+@custom-variant dark (&:is(.dark *));
+
+/* html {
+    font-size: clamp(100%, 1.5vw, 112.5%);
+} */
+
+@font-face {
+    font-family: "Pretendard Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/PretendardVariable.woff2") format("woff2");
+}
+
+/* HGGGothicssi 포인트 체 (디스플레이용) */
+@font-face {
+    font-family: "HGGGothicssi";
+    font-style: normal;
+    font-weight: 100;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGGGothicssi%2000g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGGGothicssi";
+    font-style: normal;
+    font-weight: 200;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGGGothicssi%2020g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGGGothicssi";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGGGothicssi%2040g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGGGothicssi";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGGGothicssi%2060g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGGGothicssi";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGGGothicssi%2060g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGGGothicssi";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGGGothicssi%2080g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGGGothicssi";
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGGGothicssi%2080g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGGGothicssi";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGGGothicssi%2099g.otf") format("opentype");
+}
+
+/* HGSoftGGothicssi 포인트 체 (꼬딕체) */
+@font-face {
+    font-family: "HGSoftGGothicssi";
+    font-style: normal;
+    font-weight: 100;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGSoftGGothicssi%2000g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGSoftGGothicssi";
+    font-style: normal;
+    font-weight: 200;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGSoftGGothicssi%2020g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGSoftGGothicssi";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGSoftGGothicssi%2040g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGSoftGGothicssi";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGSoftGGothicssi%2060g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGSoftGGothicssi";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGSoftGGothicssi%2060g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGSoftGGothicssi";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGSoftGGothicssi%2080g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGSoftGGothicssi";
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGSoftGGothicssi%2080g.otf") format("opentype");
+}
+@font-face {
+    font-family: "HGSoftGGothicssi";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("/fonts/HGGGothicssi/HGSoftGGothicssi%2099g.otf") format("opentype");
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+    html,
+    body {
+        overflow-x: clip;
+    }
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --font-sans: "Pretendard Variable", var(--font-geist-sans), system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono);
+    --font-point: "HGSoftGGothicssi", var(--font-sans);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-subtle: var(--primary-subtle);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-red-accent: var(--red-accent);
+    --color-red-accent-bg: var(--red-accent-bg);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --radius-2xl: calc(var(--radius) + 8px);
+    --radius-3xl: calc(var(--radius) + 12px);
+    --radius-4xl: calc(var(--radius) + 16px);
+
+    /* ── NEW: Design Token v2 (Tailwind 유틸리티 등록) ── */
+
+    /* Main Colors → bg-ds-primary, text-ds-primary 등 */
+    --color-ds-white: var(--ds-white);
+    --color-ds-black: var(--ds-black);
+    --color-ds-primary: var(--ds-primary);
+    --color-ds-secondary: var(--ds-secondary);
+    --color-ds-warning: var(--ds-warning);
+    --color-ds-notice: var(--ds-notice);
+    --color-ds-error: var(--ds-error);
+
+    /* Text Colors → text-ds-text-primary 등 */
+    --color-ds-text-primary: var(--ds-text-primary);
+    --color-ds-text-secondary: var(--ds-text-secondary);
+    --color-ds-text-tertiary: var(--ds-text-tertiary);
+    --color-ds-text-muted: var(--ds-text-muted);
+    --color-ds-text-disabled: var(--ds-text-disabled);
+
+    /* Background Colors → bg-ds-bg-card 등 */
+    --color-ds-bg-card: var(--ds-bg-card);
+    --color-ds-bg-label: var(--ds-bg-label);
+    --color-ds-bg-button: var(--ds-bg-button);
+    --color-ds-bg-primary: var(--ds-bg-primary);
+
+    /* Border Color → border-ds-border */
+    --color-ds-border: var(--ds-border);
+    --color-ds-border-section: var(--ds-border-section);
+
+    /* Border Radius → rounded-ds-sm 등 */
+    --radius-ds-sm: var(--ds-radius-sm);
+    --radius-ds-lg: var(--ds-radius-lg);
+    --radius-ds-xl: var(--ds-radius-xl);
+}
+
+:root {
+    --radius: 10px;
+
+    /* Base */
+    --background: #ffffff;
+    --foreground: #111827; /* gray-900 */
+
+    --card: #ffffff;
+    --card-foreground: #111827;
+
+    --popover: #ffffff;
+    --popover-foreground: #111827;
+
+    /* Primary */
+    --primary: #007aff;
+    --primary-foreground: #ffffff;
+    --primary-muted: color-mix(in oklch, var(--primary) 28%, white);
+    --primary-subtle: color-mix(in oklch, var(--primary) 50%, white);
+
+    /* Grayscale */
+    --secondary: #f3f4f6; /* gray-100 */
+    --secondary-foreground: #111827;
+
+    --muted: #f3f4f6;
+    --muted-foreground: #3b3e47; /* gray-500 */
+
+    --accent: #f9fafb; /* gray-50 */
+    --accent-foreground: #111827;
+
+    --destructive: #ef4444; /* red-500 */
+
+    --border: #e5e7eb; /* gray-200 */
+    --input: #e5e7eb;
+    --ring: #d1d5db; /* gray-300 */
+
+    /* Red accent (빨강 라인 / 프로모션 태그) */
+    --red-accent: #ff322e;
+    --red-accent-bg: #ffeaea;
+
+    /* Charts (optional) */
+    --chart-1: #007aff;
+    --chart-2: #10b981;
+    --chart-3: #8b5cf6;
+    --chart-4: #f59e0b;
+    --chart-5: #ef4444;
+
+    /* Sidebar */
+    --sidebar: #f9fafb;
+    --sidebar-foreground: #111827;
+
+    --sidebar-primary: #111827;
+    --sidebar-primary-foreground: #ffffff;
+
+    --sidebar-accent: #f3f4f6;
+    --sidebar-accent-foreground: #111827;
+
+    --sidebar-border: #e5e7eb;
+    --sidebar-ring: #d1d5db;
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     * 🎨 NEW DESIGN TOKENS (v2)
+     * 마이그레이션 완료 후 위의 기존 토큰을 제거합니다.
+     * 접두사: --ds-
+     * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+    /* ── Main Colors ── */
+    --ds-white: #ffffff;
+    --ds-black: #000000;
+    --ds-primary: #007aff;
+    --ds-secondary: #0045be;
+    --ds-warning: #ffbf00;
+    --ds-notice: #f78000;
+    --ds-error: #fa5b4a;
+
+    /* ── Text Colors ── */
+    --ds-text-primary: #101418;
+    --ds-text-secondary: #343a40;
+    --ds-text-tertiary: #495056;
+    --ds-text-muted: #848c94;
+    --ds-text-disabled: #adb5bd;
+
+    /* ── Background Colors ── */
+    --ds-bg-card: #f8f9fa;
+    --ds-bg-label: #f5f6f7;
+    --ds-bg-button: #f1f3f5;
+    --ds-bg-primary: #e1eeff;
+
+    /* ── Border Colors ── */
+    --ds-border: #dee2e6;
+    --ds-border-section: #f5f6f7;
+
+    /* ── Border Radius ── */
+    --ds-radius-sm: 4px;
+    --ds-radius-lg: 8px;
+    --ds-radius-xl: 12px;
+}
+
+.dark {
+    --background: #111827; /* gray-900 */
+    --foreground: #f9fafb; /* gray-50 */
+
+    --card: #1f2937; /* gray-800 */
+    --card-foreground: #f9fafb;
+
+    --popover: #1f2937;
+    --popover-foreground: #f9fafb;
+
+    --primary: #0a84ff;
+    --primary-foreground: #ffffff;
+    --primary-muted: color-mix(in oklch, var(--primary) 28%, black);
+    --primary-subtle: color-mix(in oklch, var(--primary) 50%, black);
+
+    --secondary: #374151; /* gray-700 */
+    --secondary-foreground: #f9fafb;
+
+    --muted: #374151;
+    --muted-foreground: #9ca3af; /* gray-400 */
+
+    --accent: #374151;
+    --accent-foreground: #f9fafb;
+
+    --destructive: #f87171; /* red-400 */
+
+    --border: #374151;
+    --input: #374151;
+    --ring: #4b5563; /* gray-600 */
+
+    --sidebar: #1f2937;
+    --sidebar-foreground: #f9fafb;
+
+    --sidebar-primary: #f9fafb;
+    --sidebar-primary-foreground: #111827;
+
+    --sidebar-accent: #374151;
+    --sidebar-accent-foreground: #f9fafb;
+
+    --sidebar-border: #374151;
+    --sidebar-ring: #4b5563;
+}
+
+/* 꼬딕체 포인트 폰트 - layer 밖에서 정의해 자식까지 확실히 적용 */
+.font-point,
+.font-point * {
+    font-family: "HGSoftGGothicssi", "Pretendard Variable", sans-serif !important;
+}
+
+/* 예약완료 티커: 위로 무한 스크롤 */
+@keyframes reservation-ticker-up {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+.animate-reservation-ticker {
+    animation: reservation-ticker-up 5s linear infinite;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground font-sans;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+    }
+    button,
+    input,
+    textarea,
+    select {
+        letter-spacing: inherit;
+        line-height: inherit;
+    }
+}
